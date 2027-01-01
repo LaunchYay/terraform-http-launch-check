@@ -1,0 +1,45 @@
+name: test
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 1 * *"
+permissions:
+  contents: read
+jobs:
+  tofu:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        version: ["1.8.0", "latest"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: ${{ matrix.version }}
+      - run: tofu fmt -check -recursive
+      - run: tofu init
+      - run: tofu validate
+      - run: tofu test
+  terraform:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        version: ["1.7.0", "latest"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ matrix.version }}
+      - run: terraform init
+      - run: terraform validate
+      - run: terraform test
+  a-real-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+      - run: |
+          cd examples/after-a-deploy
+          tofu init
+          tofu apply -auto-approve
