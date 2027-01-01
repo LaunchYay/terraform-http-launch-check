@@ -71,7 +71,7 @@ module "staging_is_hidden" {
 
 - It reads the HTML that the server sends. What a script adds later isn't seen.
 - The pages are read at every plan too. With `depends_on`, a plan that changes the site leaves the reading for the apply.
-- OpenTofu or Terraform 1.7 and newer. The tests in `tests/` need no network: `tofu init && tofu test`.
+- OpenTofu or Terraform 1.7 and newer. The tests in `tests/` need no network, and OpenTofu 1.9: `tofu init && tofu test`.
 
 Made by the [LaunchYay](https://launchyay.com) team, with the help of an AI agent. The same check for one page without any setup: [launchyay.com/check](https://launchyay.com/check).
 
